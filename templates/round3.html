@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="timer">Running...</div>
+
+<h2>
+
+Question {{ current+1 }}/{{ total }}
+
+</h2>
+
+<p class="question-text">
+
+{{ question }}
+
+</p>
+
+<form method="POST">
+
+<textarea rows="8" cols="60" required></textarea>
+
+<button type="submit">
+
+Next
+
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

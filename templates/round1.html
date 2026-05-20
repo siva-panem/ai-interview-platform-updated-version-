@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="timer">00:00</div>
+
+<h2>
+
+Question {{ current+1 }}/{{ total }}
+
+</h2>
+
+<p class="question-text">
+
+{{ question.question }}
+
+</p>
+
+<form method="POST">
+
+{% for option in question.options %}
+
+<label class="option-line">
+
+<input
+type="radio"
+name="answer"
+required>
+
+<span>
+
+{{ loop.index }}.
+{{ option }}
+
+</span>
+
+</label>
+
+{% endfor %}
+
+<button type="submit">
+
+Next
+
+</button>
+
+</form>
+
+</div>
+
+<script>
+
+let sec = 0;
+
+setInterval(function(){
+
+sec++;
+
+let m=Math.floor(sec/60);
+let s=sec%60;
+
+document.getElementById("timer").innerHTML=
+m+":"+String(s).padStart(2,'0');
+
+},1000);
+
+</script>
+
+</body>
+</html>

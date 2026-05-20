@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>
+
+        Student Answers
+
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static',filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+
+        {{ student.full_name }}
+
+    </h1>
+
+
+    <h2>
+
+        Submitted Answers
+
+    </h2>
+
+
+    <pre>
+
+{{ student.answers }}
+
+    </pre>
+
+
+    <br><br>
+
+
+    <a href="/admin">
+
+        <button>
+
+            Back
+
+        </button>
+
+    </a>
+
+</div>
+
+</body>
+
+</html>

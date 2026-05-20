@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Interview</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+
+        {{ role }} Interview
+
+    </h1>
+
+    <h2>
+
+        Total Marks = 35
+
+    </h2>
+
+    <div class="progress">
+
+        <div class="progress-bar"></div>
+
+    </div>
+
+    <h2>
+
+        Timer:
+        <span id="timer">
+
+            600
+
+        </span>
+
+        seconds
+
+    </h2>
+
+    <form method="POST">
+
+        <h2>
+
+            ROUND 1 — TECHNICAL MCQs
+
+        </h2>
+
+        {% for question in technical_questions %}
+
+            <p>
+
+                {{ loop.index }}.
+                {{ question }}
+
+            </p>
+
+            <input
+                type="text"
+                name="mcq_answer"
+                required
+            >
+
+            <br><br>
+
+        {% endfor %}
+
+        <h2>
+
+            ROUND 2 — APTITUDE
+
+        </h2>
+
+        {% for question in aptitude_questions %}
+
+            <p>
+
+                {{ loop.index }}.
+                {{ question }}
+
+            </p>
+
+            <input
+                type="text"
+                name="aptitude_answer"
+                required
+            >
+
+            <br><br>
+
+        {% endfor %}
+
+        <h2>
+
+            ROUND 3 — CODING
+
+        </h2>
+
+        {% for question in coding_questions %}
+
+            <p>
+
+                {{ loop.index }}.
+                {{ question }}
+
+            </p>
+
+            <textarea
+
+                name="coding_answer"
+
+                rows="8"
+
+                cols="80"
+
+                required
+
+            ></textarea>
+
+            <br><br>
+
+        {% endfor %}
+
+        <button type="submit">
+
+            Submit Interview
+
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+
+let time = 600;
+
+let timer = document.getElementById(
+    "timer"
+);
+
+setInterval(function(){
+
+    time--;
+
+    timer.innerHTML = time;
+
+    if(time <= 0){
+
+        document.forms[0].submit();
+
+    }
+
+},1000);
+
+
+// ANTI CHEAT
+
+document.addEventListener(
+    "copy",
+    function(e){
+
+        e.preventDefault();
+
+        alert("Copy Disabled");
+
+    }
+);
+
+document.addEventListener(
+    "paste",
+    function(e){
+
+        e.preventDefault();
+
+        alert("Paste Disabled");
+
+    }
+);
+
+document.addEventListener(
+    "contextmenu",
+    function(e){
+
+        e.preventDefault();
+
+        alert("Right Click Disabled");
+
+    }
+);
+
+window.onblur = function(){
+
+    alert(
+        "Tab switching detected"
+    );
+
+};
+
+</script>
+
+</body>
+</html>

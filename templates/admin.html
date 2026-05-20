@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Admin Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static',filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+
+        👨‍💼 Admin Dashboard
+
+    </h1>
+
+
+    <h2>
+
+        Total Students :
+        {{ data|length }}
+
+    </h2>
+
+
+    <table>
+
+        <tr>
+
+            <th>Name</th>
+
+            <th>Email</th>
+
+            <th>Role</th>
+
+            <th>Time Taken</th>
+
+            <th>Answers</th>
+
+        </tr>
+
+
+        {% for student in data %}
+
+        <tr>
+
+            <td>
+
+                {{ student.full_name }}
+
+            </td>
+
+
+            <td>
+
+                {{ student.email }}
+
+            </td>
+
+
+            <td>
+
+                {{ student.role }}
+
+            </td>
+
+
+            <td>
+
+                {{ student.time_taken }}
+
+            </td>
+
+
+            <td>
+
+                <a href="/view-answers/{{ student.id }}">
+
+                    <button>
+
+                        Tap To View
+
+                    </button>
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+
+    <br><br>
+
+
+    <a href="/logout">
+
+        <button>
+
+            Logout
+
+        </button>
+
+    </a>
+
+</div>
+
+</body>
+
+</html>
